@@ -1,0 +1,21 @@
+{
+  "files": {
+    "main.css": "/RodrigoGallvao/rodrigogalvaoportifolio.git/static/css/main.002cfa80.css",
+    "main.js": "/RodrigoGallvao/rodrigogalvaoportifolio.git/static/js/main.405cfa4e.js",
+    "static/js/453.45b174b9.chunk.js": "/RodrigoGallvao/rodrigogalvaoportifolio.git/static/js/453.45b174b9.chunk.js",
+    "static/media/Screen1.png": "/RodrigoGallvao/rodrigogalvaoportifolio.git/static/media/Screen1.d466d5c102d2ddab82a5.png",
+    "static/media/Behance.svg": "/RodrigoGallvao/rodrigogalvaoportifolio.git/static/media/Behance.b28d4ffe78f5f162ca6c76fc94b86c4a.svg",
+    "index.html": "/RodrigoGallvao/rodrigogalvaoportifolio.git/index.html",
+    "static/media/sun.svg": "/RodrigoGallvao/rodrigogalvaoportifolio.git/static/media/sun.b8269cc64248e2a242d5860f2d51f971.svg",
+    "static/media/Linkedin.svg": "/RodrigoGallvao/rodrigogalvaoportifolio.git/static/media/Linkedin.b1213c271cf775da56a9b3e9e3a96bd7.svg",
+    "static/media/RGLine.svg": "/RodrigoGallvao/rodrigogalvaoportifolio.git/static/media/RGLine.359267bf57198cb334cd186987cbd42e.svg",
+    "static/media/ArrowLine.svg": "/RodrigoGallvao/rodrigogalvaoportifolio.git/static/media/ArrowLine.c0ee202cfaa7e9f6450e193fc8010206.svg",
+    "main.002cfa80.css.map": "/RodrigoGallvao/rodrigogalvaoportifolio.git/static/css/main.002cfa80.css.map",
+    "main.405cfa4e.js.map": "/RodrigoGallvao/rodrigogalvaoportifolio.git/static/js/main.405cfa4e.js.map",
+    "453.45b174b9.chunk.js.map": "/RodrigoGallvao/rodrigogalvaoportifolio.git/static/js/453.45b174b9.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.002cfa80.css",
+    "static/js/main.405cfa4e.js"
+  ]
+}
