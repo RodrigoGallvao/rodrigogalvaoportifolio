@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Camada_1" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 500 500">
+  <!-- Generator: Adobe Illustrator 29.8.2, SVG Export Plug-In . SVG Version: 2.1.1 Build 3)  -->
+  <defs>
+    <style>
+      .rgLine {
+        fill: none;
+        stroke-miterlimit: 10;
+        stroke-width: 40px;
+      }
+    </style>
+  </defs>
+  <path class="rgLine" d="M172.92,254.17V29.4c45.14-4.26,136.49-16.17,139.28,53.23-1.11,64.84-69.35,76.84-69.35,76.84l92.79,170.71c-23.78-66.59-173.2-92.13-178.72,45.48,0,31.68,9.88,97.2,93.52,98.69s93.48-93.49,93.48-93.49h-93.5v19.76"/>
+</svg>
