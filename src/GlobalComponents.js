@@ -1,14 +1,14 @@
 import styled, { keyframes } from "styled-components";
 import { ReactComponent as IconCircle } from "./assets/svg/RGLine.svg";
 
-export const Wrapper = styled.div`
+import logoBlueprint from "./assets/images/logoblueprintCut2.png";
+
+export const AppWrapper = styled.div`
   background-color: ${({ theme }) => theme.pageBg};
   transition: background-color 0.5s ease-in-out;
 
   display: flex;
   flex-flow: column;
-
-  //ffa300
 
   ::selection {
     background-color: ${({ theme }) => theme.textSelection};
@@ -18,9 +18,88 @@ export const Wrapper = styled.div`
 
 export const Section = styled.section`
   width: 100vw;
-  aspect-ratio: 2/1;
+  height: 960px;
   display: flex;
+  align-items: center;
+  justify-content: center;
   position: relative;
+
+  margin-bottom: 10rem;
+  &:last-of-type {
+    margin-bottom: 0px;
+  }
+
+  color: ${({ theme }) => theme.text};
+
+  &.aboutMe {
+    background-image: url(${logoBlueprint});
+    background-size: auto 100%;
+    background-repeat: no-repeat;
+    background-position: center right;
+  }
+`;
+
+export const SectionWrapper = styled.div`
+  width: 85vw;
+  height: 100%;
+  display: flex;
+  flex-flow: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+
+  //border: 1px solid red;
+`;
+
+const collapse = keyframes`
+  to {
+    opacity: 1;
+    //font-size: 1.8rem;
+    height: 60px;
+  }
+`;
+
+export const NavBar = styled.nav`
+  position: fixed;
+  z-index: 2;
+  top: 0;
+  width: 100%;
+  height: 0px;
+
+  display: flex;
+  flex-flow: row;
+  align-items: center;
+  justify-content: center;
+
+  opacity: 0;
+  font-size: 1.8rem;
+  background-color: ${({ theme }) => theme.pageBg};
+  transition: background-color 0.5s ease-in-out;
+
+  animation: ${collapse} linear both;
+  animation-timeline: scroll();
+  animation-range: 10vh 20vh;
+
+  > div {
+    width: 79vw;
+    display: flex;
+    flex-flow: row;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+
+    > span {
+      display: flex;
+      flex-flow: row;
+      gap: 3.5rem;
+
+      > button {
+        background: none;
+        color: ${({ theme }) => theme.text};
+        font-weight: 500;
+        padding: 0.45rem 0;
+      }
+    }
+  }
 `;
 
 const fill = keyframes`
@@ -40,7 +119,8 @@ const fill = keyframes`
 const ProgressionBarStyle = styled.span`
   position: fixed;
   right: 0.4rem;
-  top: 0.4rem;
+  bottom: 0.5rem;
+  z-index: 3;
 
   svg {
     stroke-dasharray: 1370;
@@ -71,7 +151,7 @@ export const NameCard = styled.div`
   height: fit-content;
 `;
 
-export const nameAppear = keyframes`
+const nameAppear = keyframes`
   from {
     transform: translateY(100%);
   }
@@ -89,6 +169,8 @@ export const Name = styled.div`
   letter-spacing: -3px;
   padding: 0 1rem;
   margin-bottom: -13px;
+  text-box-trim: none;
+  text-box-edge: auto;
 
   text {
     transform: translateY(100%);
@@ -105,6 +187,8 @@ export const Function = styled.div`
   overflow: hidden;
   letter-spacing: 0.8rem;
   padding: 0 1rem;
+  text-box-trim: none;
+  text-box-edge: auto;
 
   text {
     transform: translateY(100%);
@@ -210,4 +294,51 @@ export const CardFooter = styled.div`
       }
     }
   }
+`;
+
+const moveRight = keyframes`
+  0%, 10% {
+    transform: translateX(-13rem);
+    opacity: 0;
+  }
+  70% {
+    opacity: 0.1;
+    transform: translateX(1rem);
+  }
+  90%, 100% {
+    opacity: 0;
+    transform: translateX(4rem);
+  }
+`;
+
+export const SectionTitle = styled.span`
+  font-weight: 900;
+  text-transform: uppercase;
+  font-style: italic;
+  margin-top: 90px;
+  margin-left: 10px;
+  font-size: 13rem;
+
+  opacity: 0;
+
+  animation: ${moveRight} both;
+  animation-timeline: view();
+`;
+
+export const SectionDescription = styled.span`
+  width: 100%;
+  text-align: right;
+  padding: 0 10rem;
+  font-size: 5.1rem;
+  font-weight: 800;
+  margin-top: -8.5rem;
+  line-height: 5rem;
+`;
+
+export const Text = styled.span`
+  width: 54%;
+  margin-left: 7px;
+  margin-top: 45px;
+  font-size: 1.78rem;
+  line-height: 2.5rem;
 `;

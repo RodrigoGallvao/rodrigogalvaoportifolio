@@ -1,24 +1,15 @@
 import styled, { ThemeProvider } from "styled-components";
-import {
-  Function,
-  Name,
-  NameCard,
-  Section,
-  Wrapper,
-  ProgressionBar,
-  CardNavbar,
-  CardFooter,
-} from "./styledComponents";
+import { AppWrapper, ProgressionBar, NavBar } from "./GlobalComponents";
 
-import sketchImg from "./assets/sketch/Screen1.png";
+import sketchImg from "./assets/sketch/Screen3.png";
 import { useEffect, useState } from "react";
 import { darkTheme, lightTheme } from "./theme";
-import { HomeCard } from "./components/HomeCard";
 import { ThemeToogleButton } from "./components/ToogleTheme";
-import { ScrollIcon } from "./components/ScrollIcon";
-
-import { ReactComponent as IconBh } from "./assets/svg/Behance.svg";
-import { ReactComponent as IconIn } from "./assets/svg/Linkedin.svg";
+import { Home } from "./assets/sections/Home";
+import { AboutMe } from "./assets/sections/AboutMe";
+import { Experiences } from "./assets/sections/Experiences";
+import { Projects } from "./assets/sections/Projects";
+import { Contact } from "./assets/sections/Contact";
 
 function getInitialTheme() {
   if (typeof window === "undefined") return lightTheme;
@@ -36,13 +27,14 @@ function App() {
   const [showScrollIcon, setShowScrollIcon] = useState(true);
 
   const Sketch = styled.img`
+    margin-top: 20rem;
     border: 1px solid red;
     width: 100vw;
-    height: 100vh;
+    height: 960px;
     position: absolute;
     object-fit: contain;
     left: 0;
-    top: ${({ $section }) => $section * 100}vh;
+    top: ${({ $section }) => $section * 960}px;
     z-index: 9999;
     pointer-events: none;
     opacity: ${skVis ? 0.5 : 0};
@@ -74,7 +66,7 @@ function App() {
     window.scrollTo({ top: 0, left: 0, behavior: "instant" });
 
     const onScroll = () => {
-      setShowScrollIcon(window.scrollY < 500);
+      setShowScrollIcon(window.scrollY < 300);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -87,66 +79,44 @@ function App() {
 
   return (
     <ThemeProvider theme={theme}>
-      <Wrapper className="App">
+      <AppWrapper className="App">
+        <NavBar>
+          <div>
+            <span>
+              <button>Sobre Mim</button>
+              <button>Projetos</button>
+              <button>Contato</button>
+            </span>
+            <ThemeToogleButton
+              active={theme.mode === "light"}
+              height="30px"
+              OnClick={handleToggleTheme}
+            />
+          </div>
+        </NavBar>
+
         <ProgressionBar />
 
-        <Sketch $section={0} src={sketchImg} alt="Rascunho da tela 1" />
+        <Sketch $section={2} src={sketchImg} alt="Rascunho da tela 1" />
         <SketchVisible
           value={skVis}
           onClick={() => setSkVis((prev) => !prev)}
         />
 
-        <Section>
-          <HomeCard>
-            <CardNavbar>
-              <span>
-                <button>Sobre Mim</button>
-                <button>Projetos</button>
-                <button>Contato</button>
-              </span>
-              <ThemeToogleButton
-                active={theme.mode === "light"}
-                height="30px"
-                OnClick={handleToggleTheme}
-              />
-            </CardNavbar>
+        <Home
+          theme={theme}
+          onToggleTheme={handleToggleTheme}
+          showScrollIcon={showScrollIcon}
+        />
 
-            <CardFooter>
-              <a
-                href="https://www.behance.net/rodrigogalvo1"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <IconBh height={58.6} />
-              </a>
-              <a
-                href="https://www.linkedin.com/in/rodrigogallvao/"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <IconIn height={58.6} />
-              </a>
-            </CardFooter>
+        <AboutMe />
 
-            {showScrollIcon && <ScrollIcon />}
-          </HomeCard>
+        <Experiences />
 
-          <NameCard>
-            <Name>
-              <text>Rodrigo Galvão B.</text>
-            </Name>
-            <Function>
-              <text>Designer & Developer</text>
-            </Function>
-          </NameCard>
-        </Section>
+        <Projects />
 
-        <Section></Section>
-        <Section></Section>
-        <Section></Section>
-        <Section></Section>
-        <Section></Section>
-      </Wrapper>
+        <Contact />
+      </AppWrapper>
     </ThemeProvider>
   );
 }

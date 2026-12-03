@@ -6,6 +6,7 @@ export const lightTheme = {
   cardGrL: "#edeae4",
   cardBorder: "#ffffff",
   text: "#1c1c1c",
+  invertText: "#faf9f6",
   textSelection: "#ff7900",
 };
 
@@ -17,5 +18,6 @@ export const darkTheme = {
   cardGrL: "#000000", //"#060606"
   cardBorder: "#303030",
   text: "#faf9f6",
+  invertText: "#1c1c1c",
   textSelection: "#ffa300",
 };

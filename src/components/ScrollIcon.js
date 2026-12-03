@@ -3,10 +3,19 @@ import { ReactComponent as ArrowLine } from "../assets/svg/ArrowLine.svg";
 
 export const fadeIn = keyframes`
   from {
-    opacity: 0;
+      opacity: 0;
   }
   to {
     opacity: 1;
+  }
+`;
+
+export const fadeOut = keyframes`
+  from {
+      opacity: 1;
+  }
+  to {
+    opacity: 0;
   }
 `;
 
@@ -50,8 +59,6 @@ const blink = keyframes`
 
 export const ScrollIconWrapper = styled.button`
   opacity: 0;
-  animation: ${fadeIn} 5s ease forwards 10s;
-
   background-color: transparent;
   font-size: ${({ $height }) => $height};
 
@@ -66,6 +73,14 @@ export const ScrollIconWrapper = styled.button`
   gap: 0.06em;
 
   transition: transform 0.2s ease;
+
+  &.show {
+    animation: ${fadeIn} 5s ease both 10s;
+  }
+
+  &.hide {
+    animation: ${fadeOut} 1s ease both;
+  }
 
   &:hover {
     transform: translateX(-50%) scale(1.4);
@@ -131,14 +146,19 @@ export const ScrollIconWrapper = styled.button`
 
 function handleClick() {
   window.scrollBy({
-    top: window.innerHeight,
+    top: window.innerHeight / 2,
     behavior: "smooth",
   });
 }
 
-export function ScrollIcon({ height = "64px" }) {
+export function ScrollIcon({ show, height = "64px" }) {
   return (
-    <ScrollIconWrapper $height={height} type="button" onClick={handleClick}>
+    <ScrollIconWrapper
+      $height={height}
+      type="button"
+      onClick={handleClick}
+      className={show ? "show" : "hide"}
+    >
       <span className="mouse">
         <span className="scroll" />
       </span>
