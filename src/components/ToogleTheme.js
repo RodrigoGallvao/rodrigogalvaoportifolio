@@ -1,14 +1,5 @@
-import styled, { keyframes } from "styled-components";
+import styled from "styled-components";
 import { ReactComponent as IconSun } from "../assets/svg/sun.svg";
-
-export const fadeIn = keyframes`
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-`;
 
 const ThemeToogle = styled.button`
   background-color: #808080;
@@ -21,13 +12,10 @@ const ThemeToogle = styled.button`
   border-radius: ${({ $height }) => `calc(${$height} / 2)`};
   aspect-ratio: 1.75/1;
 
-  will-change: background-color;
+  will-change: background-color transform;
   transition:
     background-color 0.2s ease,
     transform 0.3s ease-out;
-
-  opacity: 0;
-  animation: ${fadeIn} 1s ease forwards 2.8s;
 
   .knob {
     position: relative;
@@ -89,6 +77,7 @@ const ThemeToogle = styled.button`
   &.moon {
     background-color: #faf9f6;
 
+    will-change: background-color transform;
     transition:
       background-color 0.3s ease-in-out 0.5s,
       transform 0.3s ease-out;

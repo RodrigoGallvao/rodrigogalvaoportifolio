@@ -6,6 +6,7 @@ import {
   Function,
   Name,
   NameCard,
+  NavBar,
   Section,
 } from "../../GlobalComponents";
 import { ScrollIcon } from "../../components/ScrollIcon";
@@ -17,18 +18,20 @@ export function Home({ theme, onToggleTheme, showScrollIcon }) {
   return (
     <Section>
       <HomeCard>
-        <CardNavbar>
-          <span>
-            <button>Sobre Mim</button>
-            <button>Projetos</button>
-            <button>Contato</button>
-          </span>
-          <ThemeToogleButton
-            active={theme.mode === "light"}
-            height="30px"
-            OnClick={onToggleTheme}
-          />
-        </CardNavbar>
+        <NavBar className="card">
+          <div className="container">
+            <span className="links">
+              <button>Sobre Mim</button>
+              <button>Projetos</button>
+              <button>Contato</button>
+            </span>
+            <ThemeToogleButton
+              active={theme.mode === "light"}
+              height="30px"
+              OnClick={onToggleTheme}
+            />
+          </div>
+        </NavBar>
 
         <CardFooter>
           <a
@@ -45,17 +48,17 @@ export function Home({ theme, onToggleTheme, showScrollIcon }) {
           >
             <IconIn height={58.6} />
           </a>
-        </CardFooter>
 
-        <ScrollIcon show={showScrollIcon} />
+          <ScrollIcon show={showScrollIcon} />
+        </CardFooter>
       </HomeCard>
 
       <NameCard>
         <Name>
-          <text>Rodrigo Galvão B.</text>
+          <span>Rodrigo Galvão B.</span>
         </Name>
         <Function>
-          <text>Designer & Developer</text>
+          <span>Designer & Developer</span>
         </Function>
       </NameCard>
     </Section>

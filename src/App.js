@@ -1,7 +1,7 @@
 import styled, { ThemeProvider } from "styled-components";
 import { AppWrapper, ProgressionBar, NavBar } from "./GlobalComponents";
 
-import sketchImg from "./assets/sketch/Screen3.png";
+import sketchImg from "./assets/sketch/Screen4.png";
 import { useEffect, useState } from "react";
 import { darkTheme, lightTheme } from "./theme";
 import { ThemeToogleButton } from "./components/ToogleTheme";
@@ -25,16 +25,16 @@ function getInitialTheme() {
 function App() {
   const [skVis, setSkVis] = useState(false);
   const [showScrollIcon, setShowScrollIcon] = useState(true);
+  const [hideGoUp, setHideGoUp] = useState(false);
 
   const Sketch = styled.img`
-    margin-top: 20rem;
     border: 1px solid red;
     width: 100vw;
     height: 960px;
     position: absolute;
     object-fit: contain;
     left: 0;
-    top: ${({ $section }) => $section * 960}px;
+    top: ${({ $section }) => $section * 877}px;
     z-index: 9999;
     pointer-events: none;
     opacity: ${skVis ? 0.5 : 0};
@@ -59,8 +59,19 @@ function App() {
     setTheme((prev) => (prev.mode === "light" ? darkTheme : lightTheme));
   };
 
+  const scrollToTop = async () => {
+    window.scrollTo({
+      top: 0,
+      left: 0,
+      behavior: "smooth",
+    });
+
+    setHideGoUp(true);
+    await new Promise((i) => setTimeout(i, 3000));
+    setHideGoUp(false);
+  };
+
   useEffect(() => {
-    if (typeof window === "undefined") return;
     const prevRestoration = window.history.scrollRestoration;
     window.history.scrollRestoration = "manual";
     window.scrollTo({ top: 0, left: 0, behavior: "instant" });
@@ -80,9 +91,9 @@ function App() {
   return (
     <ThemeProvider theme={theme}>
       <AppWrapper className="App">
-        <NavBar>
-          <div>
-            <span>
+        <NavBar className="fixed">
+          <div className="container">
+            <span className="links">
               <button>Sobre Mim</button>
               <button>Projetos</button>
               <button>Contato</button>
@@ -95,9 +106,12 @@ function App() {
           </div>
         </NavBar>
 
-        <ProgressionBar />
+        <ProgressionBar
+          OnClick={() => scrollToTop()}
+          Active={!hideGoUp && !showScrollIcon}
+        />
 
-        <Sketch $section={2} src={sketchImg} alt="Rascunho da tela 1" />
+        <Sketch $section={5} src={sketchImg} alt="Rascunho da tela 1" />
         <SketchVisible
           value={skVis}
           onClick={() => setSkVis((prev) => !prev)}

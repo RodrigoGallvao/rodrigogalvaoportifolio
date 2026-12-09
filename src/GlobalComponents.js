@@ -1,42 +1,35 @@
 import styled, { keyframes } from "styled-components";
 import { ReactComponent as IconCircle } from "./assets/svg/RGLine.svg";
 
-import logoBlueprint from "./assets/images/logoblueprintCut2.png";
-
 export const AppWrapper = styled.div`
   background-color: ${({ theme }) => theme.pageBg};
+
+  will-change: background-color;
   transition: background-color 0.5s ease-in-out;
 
   display: flex;
   flex-flow: column;
 
   ::selection {
-    background-color: ${({ theme }) => theme.textSelection};
+    background-color: ${({ theme }) => theme.highLight};
     color: #141414;
   }
 `;
 
 export const Section = styled.section`
   width: 100vw;
-  height: 960px;
+  min-height: 960px;
   display: flex;
   align-items: center;
   justify-content: center;
   position: relative;
 
-  margin-bottom: 10rem;
+  margin-bottom: 15rem;
   &:last-of-type {
     margin-bottom: 0px;
   }
 
   color: ${({ theme }) => theme.text};
-
-  &.aboutMe {
-    background-image: url(${logoBlueprint});
-    background-size: auto 100%;
-    background-repeat: no-repeat;
-    background-position: center right;
-  }
 `;
 
 export const SectionWrapper = styled.div`
@@ -46,57 +39,120 @@ export const SectionWrapper = styled.div`
   flex-flow: column;
   align-items: flex-start;
   justify-content: flex-start;
-
-  //border: 1px solid red;
 `;
 
 const collapse = keyframes`
   to {
     opacity: 1;
-    //font-size: 1.8rem;
-    height: 60px;
+    height: 4rem;
+  }
+`;
+
+export const fadeIn = keyframes`
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
   }
 `;
 
 export const NavBar = styled.nav`
-  position: fixed;
-  z-index: 2;
-  top: 0;
+  z-index: 99;
   width: 100%;
-  height: 0px;
 
   display: flex;
   flex-flow: row;
   align-items: center;
   justify-content: center;
 
-  opacity: 0;
   font-size: 1.8rem;
-  background-color: ${({ theme }) => theme.pageBg};
+
+  will-change: background-color;
   transition: background-color 0.5s ease-in-out;
 
-  animation: ${collapse} linear both;
-  animation-timeline: scroll();
-  animation-range: 10vh 20vh;
+  &.fixed {
+    position: fixed;
+    top: 0;
+    height: 0px;
+    opacity: 0;
 
-  > div {
-    width: 79vw;
+    background-color: ${({ theme }) => theme.pageBg};
+
+    animation: ${collapse} linear both;
+    animation-timeline: scroll();
+    animation-range: 10vh 20vh;
+
+    .container {
+      width: 79vw;
+    }
+  }
+
+  &.card {
+    background-color: transparent;
+    opacity: 0;
+    animation: ${fadeIn} 1s ease forwards 2.8s;
+
+    .container {
+      width: 100%;
+
+      .links::before {
+        opacity: 0;
+      }
+    }
+  }
+
+  .container {
     display: flex;
     flex-flow: row;
     align-items: center;
     justify-content: space-between;
     flex-shrink: 0;
 
-    > span {
+    .links {
       display: flex;
       flex-flow: row;
+      align-items: flex-start;
+      justify-content: flex-start;
+      position: relative;
       gap: 3.5rem;
 
-      > button {
+      &:not(&:has(:hover)) button:first-of-type {
+        anchor-name: --NavItem;
+      }
+
+      &::before {
+        content: "";
+        z-index: -1;
+        border-radius: 99px;
+        background-color: ${({ theme }) => theme.invertPgBg};
+
+        height: 5px;
+        position: absolute;
+        transition:
+          inset 0.4s ease,
+          opacity 0.3s ease;
+        opacity: 0;
+
+        position-anchor: --NavItem;
+        inset: anchor(bottom) anchor(right) anchor(bottom) anchor(left);
+      }
+
+      &:hover::before {
+        opacity: 1;
+      }
+
+      button {
         background: none;
         color: ${({ theme }) => theme.text};
         font-weight: 500;
-        padding: 0.45rem 0;
+        text-align: center;
+        padding: 0;
+        line-height: 2rem;
+
+        &:hover {
+          anchor-name: --NavItem;
+        }
       }
     }
   }
@@ -116,12 +172,48 @@ const fill = keyframes`
   }
 `;
 
-const ProgressionBarStyle = styled.span`
+const rollUp = keyframes`
+  0% {
+    transform: translateY(160%) scale(0.8);
+  }
+  30%,70% {
+    transform: translateY(0%) scale(1);
+  }
+  100% {
+    transform: translateY(-160%) scale(0.8);
+  }
+`;
+
+const ProgressionBarWrapper = styled.button`
   position: fixed;
   right: 0.4rem;
   bottom: 0.5rem;
   z-index: 3;
+  background-color: ${({ theme }) => theme.pageBg};
 
+  width: 4rem;
+  height: 4rem;
+  border-radius: 2rem;
+
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+
+  * {
+    pointer-events: none;
+  }
+
+  &:hover .goUp:not(.hide) {
+    transform: scale(1);
+    opacity: 1;
+
+    span {
+      animation: ${rollUp} 1s ease infinite;
+    }
+  }
+`;
+
+const ProgressionBarIcon = styled.span`
   svg {
     stroke-dasharray: 1370;
     stroke-dashoffset: 1370;
@@ -130,14 +222,46 @@ const ProgressionBarStyle = styled.span`
 
     animation: ${fill} linear;
     animation-timeline: scroll();
+
+    height: 100%;
+    width: auto;
   }
 `;
 
-export function ProgressionBar() {
+const GoUp = styled.div`
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: ${({ theme }) => theme.pageBg};
+  color: ${({ theme }) => theme.text};
+  border-radius: 2rem;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  will-change: opacity transform;
+  transition:
+    opacity 0.1s ease,
+    transform 0.2s ease;
+  opacity: 0;
+  transform: scale(0.8);
+
+  overflow: hidden;
+`;
+
+export function ProgressionBar({ OnClick, Active }) {
   return (
-    <ProgressionBarStyle>
-      <IconCircle height={50} />
-    </ProgressionBarStyle>
+    <ProgressionBarWrapper aria-hidden onClick={OnClick}>
+      <ProgressionBarIcon>
+        <IconCircle height={50} />
+      </ProgressionBarIcon>
+      <GoUp className={`goUp ${!Active ? "hide" : ""}`}>
+        <span>Go Up</span>
+      </GoUp>
+    </ProgressionBarWrapper>
   );
 }
 
@@ -197,15 +321,6 @@ export const Function = styled.div`
   }
 `;
 
-export const fadeIn = keyframes`
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-`;
-
 export const CardNavbar = styled.nav`
   width: 100%;
   display: flex;
@@ -225,15 +340,14 @@ export const CardNavbar = styled.nav`
       font-weight: 500;
       padding: 0.45rem 0;
 
-      opacity: 0;
-      animation: ${fadeIn} 1s ease forwards 2.8s;
-
       &::after {
         content: "";
         display: block;
         border-bottom: 3px solid ${({ theme }) => theme.text};
         width: 100%;
         max-width: 0%;
+
+        will-change: max-width;
         transition: max-width 0.3s ease-in-out;
       }
 
@@ -262,21 +376,25 @@ export const CardFooter = styled.div`
   justify-content: flex-start;
   gap: 1rem;
 
+  opacity: 0;
+  animation: ${fadeIn} 1s ease forwards 2.8s;
+
   a {
     cursor: pointer;
-    opacity: 0;
-    animation: ${fadeIn} 1s ease forwards 2.8s;
 
     background-color: transparent;
     padding: 0;
     height: 100%;
 
+    will-change: transform;
     transition: transform 0.2s ease;
 
     svg {
       height: 100%;
       fill: ${({ theme }) => theme.text};
       opacity: 0.15;
+
+      will-change: opacity;
       transition: opacity 0.3s ease;
     }
 
@@ -297,17 +415,16 @@ export const CardFooter = styled.div`
 `;
 
 const moveRight = keyframes`
-  0%, 10% {
-    transform: translateX(-13rem);
+  0%, 20% {
+    transform: translateX(-8rem);
     opacity: 0;
   }
-  70% {
-    opacity: 0.1;
-    transform: translateX(1rem);
+  40% {
+    transform: translateX(0rem);
   }
   90%, 100% {
-    opacity: 0;
-    transform: translateX(4rem);
+    opacity: 0.2;
+    transform: translateX(0rem);
   }
 `;
 
@@ -316,13 +433,15 @@ export const SectionTitle = styled.span`
   text-transform: uppercase;
   font-style: italic;
   margin-top: 90px;
-  margin-left: 10px;
   font-size: 13rem;
 
-  opacity: 0;
+  opacity: 0.2;
 
-  animation: ${moveRight} both;
-  animation-timeline: view();
+  &.scrollAnimated {
+    margin-left: 45px;
+    animation: ${moveRight} both;
+    animation-timeline: view();
+  }
 `;
 
 export const SectionDescription = styled.span`
@@ -333,6 +452,24 @@ export const SectionDescription = styled.span`
   font-weight: 800;
   margin-top: -8.5rem;
   line-height: 5rem;
+
+  display: flex;
+  justify-content: flex-end;
+
+  span.animated {
+    opacity: 0;
+    transform: translateY(5rem);
+
+    will-change: opacity transform;
+    transition:
+      opacity 0.5s ease 0.25s,
+      transform 0.5s ease 0.25s;
+
+    &.onScreen {
+      opacity: 1;
+      transform: translateY(0rem);
+    }
+  }
 `;
 
 export const Text = styled.span`
@@ -341,4 +478,21 @@ export const Text = styled.span`
   margin-top: 45px;
   font-size: 1.78rem;
   line-height: 2.5rem;
+
+  display: flex;
+
+  span.animated {
+    opacity: 0;
+    transform: translateY(5rem);
+
+    will-change: opacity transform;
+    transition:
+      opacity 0.5s ease 0.5s,
+      transform 0.5s ease 0.5s;
+
+    &.onScreen {
+      opacity: 1;
+      transform: translateY(0rem);
+    }
+  }
 `;

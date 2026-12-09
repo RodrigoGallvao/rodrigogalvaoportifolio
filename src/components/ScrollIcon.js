@@ -1,24 +1,6 @@
 import styled, { keyframes } from "styled-components";
 import { ReactComponent as ArrowLine } from "../assets/svg/ArrowLine.svg";
 
-export const fadeIn = keyframes`
-  from {
-      opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-`;
-
-export const fadeOut = keyframes`
-  from {
-      opacity: 1;
-  }
-  to {
-    opacity: 0;
-  }
-`;
-
 const roll = keyframes`
   0% {
     opacity: 0;
@@ -58,7 +40,6 @@ const blink = keyframes`
 `;
 
 export const ScrollIconWrapper = styled.button`
-  opacity: 0;
   background-color: transparent;
   font-size: ${({ $height }) => $height};
 
@@ -72,14 +53,21 @@ export const ScrollIconWrapper = styled.button`
   align-items: center;
   gap: 0.06em;
 
-  transition: transform 0.2s ease;
+  will-change: transform;
+  opacity: 0;
 
   &.show {
-    animation: ${fadeIn} 5s ease both 10s;
+    transition:
+      transform 0.2s ease,
+      opacity 0.5s ease 15s;
+    opacity: 1;
   }
 
   &.hide {
-    animation: ${fadeOut} 1s ease both;
+    transition:
+      transform 0.2s ease,
+      opacity 0.5s ease;
+    opacity: 0;
   }
 
   &:hover {
@@ -151,7 +139,7 @@ function handleClick() {
   });
 }
 
-export function ScrollIcon({ show, height = "64px" }) {
+export function ScrollIcon({ show = false, height = "64px" }) {
   return (
     <ScrollIconWrapper
       $height={height}

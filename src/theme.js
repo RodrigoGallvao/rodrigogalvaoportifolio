@@ -7,17 +7,17 @@ export const lightTheme = {
   cardBorder: "#ffffff",
   text: "#1c1c1c",
   invertText: "#faf9f6",
-  textSelection: "#ff7900",
+  highLight: "#ff7900",
 };
 
 export const darkTheme = {
   mode: "dark",
   pageBg: "#202020",
-  invertPgBg: "#edeae4",
+  invertPgBg: "#faf9f6", //#edeae4
   cardGrR: "#242424", //"#242424"
   cardGrL: "#000000", //"#060606"
   cardBorder: "#303030",
   text: "#faf9f6",
   invertText: "#1c1c1c",
-  textSelection: "#ffa300",
+  highLight: "#ffa300",
 };
