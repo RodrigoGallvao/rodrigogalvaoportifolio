@@ -14,6 +14,10 @@ export const AppWrapper = styled.div`
     background-color: ${({ theme }) => theme.highLight};
     color: #141414;
   }
+
+  @media (prefers-reduced-motion: no-preference) {
+    scroll-behavior: smooth;
+  }
 `;
 
 export const Section = styled.section`
@@ -437,6 +441,8 @@ export const SectionTitle = styled.span`
 
   opacity: 0.2;
 
+  text-wrap: balance;
+
   &.scrollAnimated {
     margin-left: 45px;
     animation: ${moveRight} both;
@@ -473,13 +479,15 @@ export const SectionDescription = styled.span`
 `;
 
 export const Text = styled.span`
-  width: 54%;
+  width: 56%;
   margin-left: 7px;
   margin-top: 45px;
   font-size: 1.78rem;
   line-height: 2.5rem;
 
   display: flex;
+
+  text-wrap: pretty;
 
   span.animated {
     opacity: 0;

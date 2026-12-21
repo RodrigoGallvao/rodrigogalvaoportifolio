@@ -1,7 +1,6 @@
-import styled, { ThemeProvider } from "styled-components";
+import { ThemeProvider } from "styled-components";
 import { AppWrapper, ProgressionBar, NavBar } from "./GlobalComponents";
 
-import sketchImg from "./assets/sketch/Screen4.png";
 import { useEffect, useState } from "react";
 import { darkTheme, lightTheme } from "./theme";
 import { ThemeToogleButton } from "./components/ToogleTheme";
@@ -23,31 +22,8 @@ function getInitialTheme() {
 }
 
 function App() {
-  const [skVis, setSkVis] = useState(false);
   const [showScrollIcon, setShowScrollIcon] = useState(true);
   const [hideGoUp, setHideGoUp] = useState(false);
-
-  const Sketch = styled.img`
-    border: 1px solid red;
-    width: 100vw;
-    height: 960px;
-    position: absolute;
-    object-fit: contain;
-    left: 0;
-    top: ${({ $section }) => $section * 877}px;
-    z-index: 9999;
-    pointer-events: none;
-    opacity: ${skVis ? 0.5 : 0};
-  `;
-
-  const SketchVisible = styled.button`
-    position: fixed;
-    bottom: 10px;
-    left: 10%;
-    width: 20px;
-    height: 10px;
-    z-index: 99999;
-  `;
 
   const [theme, setTheme] = useState(getInitialTheme);
 
@@ -109,12 +85,6 @@ function App() {
         <ProgressionBar
           OnClick={() => scrollToTop()}
           Active={!hideGoUp && !showScrollIcon}
-        />
-
-        <Sketch $section={5} src={sketchImg} alt="Rascunho da tela 1" />
-        <SketchVisible
-          value={skVis}
-          onClick={() => setSkVis((prev) => !prev)}
         />
 
         <Home

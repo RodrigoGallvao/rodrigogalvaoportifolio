@@ -229,7 +229,7 @@ const Map = styled.div`
 
   animation: ${parallaxMap} linear both;
   animation-timeline: scroll(root);
-  animation-range: 75% 100%;
+  animation-range: cover 88% cover 100%;
 
   display: flex;
 

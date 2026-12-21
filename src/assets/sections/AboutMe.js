@@ -37,8 +37,8 @@ const Blueprint = styled.img`
 `;
 
 export function AboutMe() {
-  const [refDescription, desVis] = Intersection({ threshold: 1 }, false);
-  const [refText, textVis] = Intersection({ threshold: 1 }, false);
+  const [refDescription, desVis] = Intersection({ threshold: 0.5 }, false);
+  const [refText, textVis] = Intersection({ threshold: 0.5 }, false);
 
   return (
     <Section>
@@ -49,16 +49,17 @@ export function AboutMe() {
 
         <SectionDescription ref={refDescription}>
           <span className={`animated ${desVis ? "onScreen" : ""}`}>
-            Lorem ipsum dolor <br /> sit amet
+            Ideia no papel, <br /> Código no ar
           </span>
         </SectionDescription>
 
         <Text ref={refText}>
           <span className={`animated ${textVis ? "onScreen" : ""}`}>
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
-            eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim
-            ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut
-            aliquip ex ea commodo consequat.
+            Olá, me chame Rodrigo, e atuo como desenvolvedor Web e Mobile desde
+            2018. Meu caminho mistura a paixão por criação e design com o prazer
+            de dar vida a ideias através do código. Do layout inicial até a
+            publicação, sempre visando soluções integradas entre estética e
+            funcionalidade.
           </span>
         </Text>
       </SectionWrapper>
