@@ -31,17 +31,18 @@ const Blueprint = styled.img`
   right: 0;
   height: 110%;
   width: auto;
+  pointer-events: none;
 
   animation: ${scrollFadeIn} both;
   animation-timeline: view();
 `;
 
-export function AboutMe() {
+export function AboutMe({ id }) {
   const [refDescription, desVis] = Intersection({ threshold: 0.5 }, false);
   const [refText, textVis] = Intersection({ threshold: 0.5 }, false);
 
   return (
-    <Section>
+    <Section id={id}>
       <Blueprint src={logoBlueprint} />
 
       <SectionWrapper>

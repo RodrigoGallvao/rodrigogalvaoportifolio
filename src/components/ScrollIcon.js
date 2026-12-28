@@ -59,7 +59,7 @@ export const ScrollIconWrapper = styled.button`
   &.show {
     transition:
       transform 0.2s ease,
-      opacity 0.5s ease 15s;
+      opacity 1s ease 2s;
     opacity: 1;
   }
 

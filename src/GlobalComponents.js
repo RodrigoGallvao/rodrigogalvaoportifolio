@@ -29,6 +29,9 @@ export const Section = styled.section`
   position: relative;
 
   margin-bottom: 15rem;
+  &:first-of-type {
+    margin-bottom: 5rem;
+  }
   &:last-of-type {
     margin-bottom: 0px;
   }
@@ -202,6 +205,8 @@ const ProgressionBarWrapper = styled.button`
   display: flex;
   align-items: flex-end;
   justify-content: flex-end;
+
+  transition: background-color 0.5s ease-in-out;
 
   * {
     pointer-events: none;

@@ -216,6 +216,7 @@ const parallaxMap = keyframes`
 `;
 
 const Map = styled.div`
+  pointer-events: none;
   position: absolute;
   top: 0;
   right: 0;
@@ -260,11 +261,11 @@ const Map = styled.div`
   }
 `;
 
-export function Contact() {
+export function Contact({ id }) {
   const [refInfo, infoVis] = Intersection({ threshold: 0.8 });
 
   return (
-    <WindowWrapper>
+    <WindowWrapper id={id}>
       <Window>
         <Map>
           <img src={map} alt="mapa" aria-hidden />

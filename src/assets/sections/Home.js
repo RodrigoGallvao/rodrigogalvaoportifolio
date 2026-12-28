@@ -14,16 +14,24 @@ import { ScrollIcon } from "../../components/ScrollIcon";
 import { ReactComponent as IconBh } from "../../assets/svg/Behance.svg";
 import { ReactComponent as IconIn } from "../../assets/svg/Linkedin.svg";
 
-export function Home({ theme, onToggleTheme, showScrollIcon }) {
+export function Home({
+  id,
+  theme,
+  onToggleTheme,
+  showScrollIcon,
+  scrollRequest,
+}) {
   return (
-    <Section>
+    <Section id={id}>
       <HomeCard>
         <NavBar className="card">
           <div className="container">
             <span className="links">
-              <button>Sobre Mim</button>
-              <button>Projetos</button>
-              <button>Contato</button>
+              <button onClick={() => scrollRequest("About")}>Sobre Mim</button>
+              <button onClick={() => scrollRequest("Projects")}>
+                Projetos
+              </button>
+              <button onClick={() => scrollRequest("Contact")}>Contato</button>
             </span>
             <ThemeToogleButton
               active={theme.mode === "light"}

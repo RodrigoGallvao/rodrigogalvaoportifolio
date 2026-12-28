@@ -64,15 +64,28 @@ function App() {
     };
   }, []);
 
+  const scrollToSection = (sectionId) => {
+    const element = document.getElementById(sectionId);
+    if (element) {
+      element.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
+
   return (
     <ThemeProvider theme={theme}>
       <AppWrapper className="App">
         <NavBar className="fixed">
           <div className="container">
             <span className="links">
-              <button>Sobre Mim</button>
-              <button>Projetos</button>
-              <button>Contato</button>
+              <button onClick={() => scrollToSection("About")}>
+                Sobre Mim
+              </button>
+              <button onClick={() => scrollToSection("Projects")}>
+                Projetos
+              </button>
+              <button onClick={() => scrollToSection("Contact")}>
+                Contato
+              </button>
             </span>
             <ThemeToogleButton
               active={theme.mode === "light"}
@@ -88,18 +101,20 @@ function App() {
         />
 
         <Home
+          id="Home"
           theme={theme}
           onToggleTheme={handleToggleTheme}
           showScrollIcon={showScrollIcon}
+          scrollRequest={scrollToSection}
         />
 
-        <AboutMe />
+        <AboutMe id="About" />
 
-        <Experiences />
+        <Experiences id="Experiences" />
 
-        <Projects />
+        <Projects id="Projects" />
 
-        <Contact />
+        <Contact id="Contact" />
       </AppWrapper>
     </ThemeProvider>
   );

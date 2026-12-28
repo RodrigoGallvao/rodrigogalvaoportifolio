@@ -128,6 +128,7 @@ const Division = styled.hr`
   height: 70%;
   background-color: #8d8d8d;
   margin: auto 0 auto auto;
+  border: none;
 
   will-change: max-height;
   max-height: 0%;
@@ -137,7 +138,7 @@ const Division = styled.hr`
 const Bar = styled.span`
   width: 70%;
   height: 0.5rem;
-  background-color: #b6b6b6;
+  background-color: rgba(128, 128, 128, 0.5);
   border-radius: 99px;
   overflow: hidden;
 
@@ -148,7 +149,8 @@ const Bar = styled.span`
   span {
     height: 100%;
     width: ${({ $size }) => `${$size}%` || "100%"};
-    background-color: #1c1c1c;
+    background-color: ${({ theme }) => theme.invertText};
+    border-radius: 99px;
 
     will-change: max-width;
     transition: max-width 2s ease-out 1.5s;
@@ -193,17 +195,23 @@ const Icon = styled.span`
 
   width: 20%;
 
-  transform: translateY(5rem);
+  transform: translateY(2rem);
   opacity: 0;
 
   color: ${({ theme }) => theme.invertPgBg};
 
   transition: ${({ $delay }) =>
-    `transform 0.4s ease-out ${4 + $delay}s, opacity 0.6s ease-out ${4 + $delay}s, color 0.5s ease ${4.5 + $delay}s`};
+    `transform 0.3s ease-out ${3.7 + $delay}s, opacity 0.6s ease-out ${3.7 + $delay}s`};
 
   svg {
     width: 100%;
     height: auto;
+    fill: ${({ theme }) => theme.pageBg};
+
+    .html {
+      fill: ${({ theme }) => theme.invertPgBg};
+      opacity: 0.1;
+    }
   }
 `;
 

@@ -8,7 +8,7 @@ const PROJECTS = [
     tab: "Rive Cat",
     tabSpacing: "0px",
     title: "Rive Cat",
-    tags: ["Motion", "Interaction", "Rive"],
+    tags: ["Interaction", "Motion Graphics", "Rive"],
     description:
       "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed cursus odio a vestibulum eleifend. Praesent convallis lacinia ligula, vel consequat leo pellentesque eu. Interdum et malesuada fames ac ante ipsum primis in faucibus. Maecenas congue lorem velit. Fusce mattis, metus non molestie fringilla, erat quam varius magna, ut vestibulum erat purus pulvinar orci.",
 
@@ -297,7 +297,7 @@ const Space = styled.span`
   width: 100%;
 `;
 
-export function Projects() {
+export function Projects({ id }) {
   const stackRef = useRef();
 
   function ScrollTo(index) {
@@ -318,7 +318,7 @@ export function Projects() {
   }
 
   return (
-    <Section>
+    <Section id={id}>
       <SectionWrapper>
         <SectionTitle className="scrollAnimated">Projetos</SectionTitle>
 
