@@ -6,7 +6,9 @@ import { ReactComponent as SvgPhone } from "../../assets/svg/FooterInfo-Phone.sv
 import { ReactComponent as SvgMail } from "../../assets/svg/FooterInfo-Mail.svg";
 import { ReactComponent as SvgPin } from "../../assets/svg/FooterInfo-Pin.svg";
 
-import map from "../../assets/images/LocalMap.png";
+import mapD from "../../assets/images/LocalMap.png";
+import mapL from "../../assets/images/LocalMapLight.png";
+
 import { Intersection } from "../../components/Intersection";
 
 const WindowWrapper = styled.section`
@@ -261,14 +263,18 @@ const Map = styled.div`
   }
 `;
 
-export function Contact({ id }) {
+export function Contact({ id, theme }) {
   const [refInfo, infoVis] = Intersection({ threshold: 0.8 });
 
   return (
     <WindowWrapper id={id}>
       <Window>
         <Map>
-          <img src={map} alt="mapa" aria-hidden />
+          <img
+            src={theme.mode === "light" ? mapL : mapD}
+            alt="mapa"
+            aria-hidden
+          />
           <span>
             <span />
           </span>

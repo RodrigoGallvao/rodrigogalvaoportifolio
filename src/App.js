@@ -114,7 +114,7 @@ function App() {
 
         <Projects id="Projects" />
 
-        <Contact id="Contact" />
+        <Contact id="Contact" theme={theme} />
       </AppWrapper>
     </ThemeProvider>
   );
