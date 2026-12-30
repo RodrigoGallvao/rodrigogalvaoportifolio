@@ -6,7 +6,7 @@ import { ReactComponent as SvgPhone } from "../../assets/svg/FooterInfo-Phone.sv
 import { ReactComponent as SvgMail } from "../../assets/svg/FooterInfo-Mail.svg";
 import { ReactComponent as SvgPin } from "../../assets/svg/FooterInfo-Pin.svg";
 
-import mapD from "../../assets/images/LocalMap.png";
+import mapD from "../../assets/images/LocalMapDark.png";
 import mapL from "../../assets/images/LocalMapLight.png";
 
 import { Intersection } from "../../components/Intersection";
