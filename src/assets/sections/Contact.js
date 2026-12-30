@@ -298,7 +298,7 @@ export function Contact({ id, theme }) {
                 )}
               </Icon>
               <Text className="text">
-                <H3>Rodrigo Galvão</H3>
+                <H3>Rodrigo Galvão Teste 1</H3>
                 Desenvolvedor & Designer
               </Text>
             </Item>
