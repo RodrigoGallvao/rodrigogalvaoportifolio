@@ -1,7 +1,7 @@
 {
   "files": {
     "main.css": "/rodrigogalvaoportifolio/static/css/main.13876264.css",
-    "main.js": "/rodrigogalvaoportifolio/static/js/main.280d6112.js",
+    "main.js": "/rodrigogalvaoportifolio/static/js/main.f07ae131.js",
     "static/js/453.45b174b9.chunk.js": "/rodrigogalvaoportifolio/static/js/453.45b174b9.chunk.js",
     "static/media/logoblueprintCut2.png": "/rodrigogalvaoportifolio/static/media/logoblueprintCut2.252ed6a37a5baa1d9417.png",
     "static/media/LocalMapLight.png": "/rodrigogalvaoportifolio/static/media/LocalMapLight.c05ef0025eeaed7e8707.png",
@@ -12,6 +12,7 @@
     "static/media/FooterInfo-Mail.svg": "/rodrigogalvaoportifolio/static/media/FooterInfo-Mail.2ea52dcf7c435fea578112db000b88b6.svg",
     "static/media/FooterInfo-Pin.svg": "/rodrigogalvaoportifolio/static/media/FooterInfo-Pin.4b293d87c62e4396b97a0a80f3fb7877.svg",
     "static/media/FooterInfo-RgLogo.svg": "/rodrigogalvaoportifolio/static/media/FooterInfo-RgLogo.7e504f790759bb58f0b7234722f917a3.svg",
+    "static/media/FooterInfo-RgLogoLight.svg": "/rodrigogalvaoportifolio/static/media/FooterInfo-RgLogoLight.c8374c1b5fe27177deac57b3fe29306c.svg",
     "static/media/Behance.svg": "/rodrigogalvaoportifolio/static/media/Behance.b28d4ffe78f5f162ca6c76fc94b86c4a.svg",
     "static/media/logoBlender.svg": "/rodrigogalvaoportifolio/static/media/logoBlender.0a03384619d862177a8002973a0ea4a1.svg",
     "static/media/logoNode.svg": "/rodrigogalvaoportifolio/static/media/logoNode.3adef431a9871e35978540a0059b7021.svg",
@@ -27,11 +28,11 @@
     "static/media/ArrowLine.svg": "/rodrigogalvaoportifolio/static/media/ArrowLine.c0ee202cfaa7e9f6450e193fc8010206.svg",
     "static/media/logoAdobe.svg": "/rodrigogalvaoportifolio/static/media/logoAdobe.6b9db2c8b5688b8e9f56b55241abb93e.svg",
     "main.13876264.css.map": "/rodrigogalvaoportifolio/static/css/main.13876264.css.map",
-    "main.280d6112.js.map": "/rodrigogalvaoportifolio/static/js/main.280d6112.js.map",
+    "main.f07ae131.js.map": "/rodrigogalvaoportifolio/static/js/main.f07ae131.js.map",
     "453.45b174b9.chunk.js.map": "/rodrigogalvaoportifolio/static/js/453.45b174b9.chunk.js.map"
   },
   "entrypoints": [
     "static/css/main.13876264.css",
-    "static/js/main.280d6112.js"
+    "static/js/main.f07ae131.js"
   ]
 }
