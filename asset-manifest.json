@@ -1,9 +1,10 @@
 {
   "files": {
     "main.css": "/rodrigogalvaoportifolio/static/css/main.13876264.css",
-    "main.js": "/rodrigogalvaoportifolio/static/js/main.330238aa.js",
+    "main.js": "/rodrigogalvaoportifolio/static/js/main.afaeb92f.js",
     "static/js/453.45b174b9.chunk.js": "/rodrigogalvaoportifolio/static/js/453.45b174b9.chunk.js",
     "static/media/logoblueprintCut2.png": "/rodrigogalvaoportifolio/static/media/logoblueprintCut2.252ed6a37a5baa1d9417.png",
+    "static/media/LocalMapLight.png": "/rodrigogalvaoportifolio/static/media/LocalMapLight.c05ef0025eeaed7e8707.png",
     "static/media/LocalMap.png": "/rodrigogalvaoportifolio/static/media/LocalMap.54e36fa4e7cb6929cfbc.png",
     "static/media/FooterInfo-Phone.svg": "/rodrigogalvaoportifolio/static/media/FooterInfo-Phone.51eaedf655911704be390fab3466d86e.svg",
     "static/media/logoSass.svg": "/rodrigogalvaoportifolio/static/media/logoSass.e1c7953ad36c612976b947f06f4f9e17.svg",
@@ -26,11 +27,11 @@
     "static/media/ArrowLine.svg": "/rodrigogalvaoportifolio/static/media/ArrowLine.c0ee202cfaa7e9f6450e193fc8010206.svg",
     "static/media/logoAdobe.svg": "/rodrigogalvaoportifolio/static/media/logoAdobe.6b9db2c8b5688b8e9f56b55241abb93e.svg",
     "main.13876264.css.map": "/rodrigogalvaoportifolio/static/css/main.13876264.css.map",
-    "main.330238aa.js.map": "/rodrigogalvaoportifolio/static/js/main.330238aa.js.map",
+    "main.afaeb92f.js.map": "/rodrigogalvaoportifolio/static/js/main.afaeb92f.js.map",
     "453.45b174b9.chunk.js.map": "/rodrigogalvaoportifolio/static/js/453.45b174b9.chunk.js.map"
   },
   "entrypoints": [
     "static/css/main.13876264.css",
-    "static/js/main.330238aa.js"
+    "static/js/main.afaeb92f.js"
   ]
 }
