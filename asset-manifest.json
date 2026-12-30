@@ -1,7 +1,7 @@
 {
   "files": {
     "main.css": "/rodrigogalvaoportifolio/static/css/main.13876264.css",
-    "main.js": "/rodrigogalvaoportifolio/static/js/main.f07ae131.js",
+    "main.js": "/rodrigogalvaoportifolio/static/js/main.c5e42017.js",
     "static/js/453.45b174b9.chunk.js": "/rodrigogalvaoportifolio/static/js/453.45b174b9.chunk.js",
     "static/media/logoblueprintCut2.png": "/rodrigogalvaoportifolio/static/media/logoblueprintCut2.252ed6a37a5baa1d9417.png",
     "static/media/LocalMapLight.png": "/rodrigogalvaoportifolio/static/media/LocalMapLight.c05ef0025eeaed7e8707.png",
@@ -28,11 +28,11 @@
     "static/media/ArrowLine.svg": "/rodrigogalvaoportifolio/static/media/ArrowLine.c0ee202cfaa7e9f6450e193fc8010206.svg",
     "static/media/logoAdobe.svg": "/rodrigogalvaoportifolio/static/media/logoAdobe.6b9db2c8b5688b8e9f56b55241abb93e.svg",
     "main.13876264.css.map": "/rodrigogalvaoportifolio/static/css/main.13876264.css.map",
-    "main.f07ae131.js.map": "/rodrigogalvaoportifolio/static/js/main.f07ae131.js.map",
+    "main.c5e42017.js.map": "/rodrigogalvaoportifolio/static/js/main.c5e42017.js.map",
     "453.45b174b9.chunk.js.map": "/rodrigogalvaoportifolio/static/js/453.45b174b9.chunk.js.map"
   },
   "entrypoints": [
     "static/css/main.13876264.css",
-    "static/js/main.f07ae131.js"
+    "static/js/main.c5e42017.js"
   ]
 }
