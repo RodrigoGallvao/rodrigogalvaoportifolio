@@ -282,6 +282,7 @@ export const NameCard = styled.div`
   padding-bottom: 2rem;
   width: fit-content;
   height: fit-content;
+  pointer-events: none;
 `;
 
 const nameAppear = keyframes`

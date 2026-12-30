@@ -2,6 +2,8 @@ import styled, { keyframes } from "styled-components";
 import { SectionTitle } from "../../GlobalComponents";
 
 import { ReactComponent as SvgLogo } from "../../assets/svg/FooterInfo-RgLogo.svg";
+import { ReactComponent as SvgLogoLight } from "../../assets/svg/FooterInfo-RgLogoLight.svg";
+
 import { ReactComponent as SvgPhone } from "../../assets/svg/FooterInfo-Phone.svg";
 import { ReactComponent as SvgMail } from "../../assets/svg/FooterInfo-Mail.svg";
 import { ReactComponent as SvgPin } from "../../assets/svg/FooterInfo-Pin.svg";
@@ -41,6 +43,9 @@ const Window = styled.div`
 
   background-color: ${({ theme }) => theme.invertPgBg};
   color: ${({ theme }) => theme.invertText};
+
+  will-change: background-color;
+  transition: background-color 0.2s ease-in-out;
 
   -webkit-box-shadow: inset 0px 0px 29px 0px rgba(0, 0, 0, 0.4);
   -moz-box-shadow: inset 0px 0px 29px 0px rgba(0, 0, 0, 0.4);
@@ -286,7 +291,11 @@ export function Contact({ id, theme }) {
           <Info ref={refInfo} className={`anim ${infoVis ? "onScreen" : ""}`}>
             <Item className="name">
               <Icon className="logo icon">
-                <SvgLogo height={10} />
+                {theme.mode === "light" ? (
+                  <SvgLogoLight height={10} />
+                ) : (
+                  <SvgLogo height={10} />
+                )}
               </Icon>
               <Text className="text">
                 <H3>Rodrigo Galvão</H3>

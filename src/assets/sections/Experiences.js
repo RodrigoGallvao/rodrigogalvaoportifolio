@@ -51,6 +51,9 @@ const Window = styled.div`
   background-color: ${({ theme }) => theme.invertPgBg};
   color: ${({ theme }) => theme.invertText};
 
+  will-change: background-color;
+  transition: background-color 0.2s ease-in-out;
+
   -webkit-box-shadow: inset 0px 0px 29px 0px rgba(0, 0, 0, 0.4);
   -moz-box-shadow: inset 0px 0px 29px 0px rgba(0, 0, 0, 0.4);
   box-shadow: inset 0px 0px 29px 0px rgba(0, 0, 0, 0.4);

@@ -13,7 +13,7 @@ import logoBlueprint from "../../assets/images/logoblueprintCut2.png";
 const scrollFadeIn = keyframes`
   0%, 10% {
     opacity: 0;
-    transform: scale(0.7);
+    transform: scale(0.6);
   }
   50% {
     opacity: 1;
@@ -21,7 +21,7 @@ const scrollFadeIn = keyframes`
   }
   90%, 100% {
     opacity: 0;
-    transform: scale(0.95);
+    transform: scale(0.9);
   }
 `;
 
